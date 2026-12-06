@@ -1,0 +1,14 @@
+# Dependencies & builds
+node_modules/
+frontend/.next/
+frontend/out/
+backend/target/
+backend/data/
+
+# Local env files
+.env
+.env.local
+frontend/.env.local
+*.log
+.DS_Store
+Thumbs.db
