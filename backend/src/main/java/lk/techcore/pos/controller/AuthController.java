@@ -75,7 +75,7 @@ public class AuthController {
         }
 
         if (!passwordEncoder.matches(req.password(), user.getPasswordHash())) {
-            throw new IllegalArgumentException("Incorrect password. Demo password is techcore123.");
+            throw new IllegalArgumentException("Incorrect password. Please try again.");
         }
 
         if ("admin".equalsIgnoreCase(req.portal()) && !"ADMIN".equals(user.getRole())) {

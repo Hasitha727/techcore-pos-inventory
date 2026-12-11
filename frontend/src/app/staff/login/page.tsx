@@ -19,8 +19,8 @@ export default function StaffLoginPage() {
   const { loginSession } = useAuth();
   const { toast } = useToast();
 
-  const [email, setEmail] = useState('kasun@techcore.lk');
-  const [password, setPassword] = useState('techcore123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [counter, setCounter] = useState<1 | 2>(1);
   const [error, setError] = useState('');
@@ -152,10 +152,12 @@ export default function StaffLoginPage() {
                   <Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     id="staff-email"
+                    name="email"
                     type="email"
+                    autoComplete="username"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError(''); }}
-                    placeholder="kasun@techcore.lk"
+                    placeholder="name@techcore.lk"
                     className={cx(inputCls, 'h-11 pl-10')}
                     required
                   />
@@ -170,9 +172,12 @@ export default function StaffLoginPage() {
                   <KeyRound size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     id="staff-pw"
+                    name="password"
                     type={showPw ? 'text' : 'password'}
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setError(''); }}
+                    placeholder="Enter your password"
                     className={cx(inputCls, 'h-11 pl-10 pr-11')}
                     required
                   />
@@ -257,18 +262,11 @@ export default function StaffLoginPage() {
               </div>
             </form>
 
-            <div className="mt-6 rounded-xl border border-dashed border-line bg-slate-50 p-3 text-xs text-slate-500">
-              <div className="mb-1 font-semibold text-slate-700">Demo Staff Accounts (password: <span className="font-mono">techcore123</span>)</div>
-              <div className="flex flex-wrap gap-x-4 gap-y-1">
-                <button type="button" onClick={() => setEmail('kasun@techcore.lk')} className="font-mono hover:text-brand">kasun@techcore.lk</button>
-                <button type="button" onClick={() => setEmail('sachini@techcore.lk')} className="font-mono hover:text-brand">sachini@techcore.lk</button>
-              </div>
-              <div className="mt-2 border-t border-line pt-2">
-                Shop owner?{' '}
-                <Link href="/admin/login" className="font-semibold text-amber-700 hover:underline">
-                  Sign in to Admin Portal →
-                </Link>
-              </div>
+            <div className="mt-6 border-t border-line pt-4 text-center text-xs text-slate-500">
+              Shop owner or administrator?{' '}
+              <Link href="/admin/login" className="font-semibold text-amber-700 hover:underline">
+                Sign in to Admin Portal →
+              </Link>
             </div>
           </div>
         </div>
